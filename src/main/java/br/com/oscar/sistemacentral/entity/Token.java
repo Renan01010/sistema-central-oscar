@@ -1,15 +1,21 @@
 package br.com.oscar.sistemacentral.entity;
 
-import jakarta.persistence.PrePersist;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "tokens")
 public class Token {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @ManyToOne
+    @JoinColumn(name = "usuario_id")
     private Usuario usuario;
     private Integer valor;
     private LocalDateTime criadoEm;
-    private Boolean utilizdo;
+    private Boolean utilizado = false;
 
     public Token() {
     }
@@ -30,8 +36,8 @@ public class Token {
         return criadoEm;
     }
 
-    public Boolean getUtilizdo() {
-        return utilizdo;
+    public Boolean getUtilizado() {
+        return utilizado;
     }
 
     public void setId(Long id) {
@@ -50,8 +56,8 @@ public class Token {
         this.criadoEm = criadoEm;
     }
 
-    public void setUtilizdo(Boolean utilizdo) {
-        this.utilizdo = utilizdo;
+    public void setUtilizado(Boolean utilizado) {
+        this.utilizado = utilizado;
     }
 
     @PrePersist
