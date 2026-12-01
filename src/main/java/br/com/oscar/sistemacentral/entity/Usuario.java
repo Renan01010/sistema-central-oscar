@@ -1,0 +1,64 @@
+package br.com.oscar.sistemacentral.entity;
+
+import jakarta.persistence.PrePersist;
+
+import java.time.LocalDateTime;
+
+public class Usuario {
+    private Long id;
+    private String login;
+    private String senhaHash;
+    private boolean ativo;
+    private LocalDateTime criadoEm;
+
+    public Usuario() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public String getSenhaHash() {
+        return senhaHash;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public void setSenhaHash(String senhaHash) {
+        this.senhaHash = senhaHash;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    public void setCriadoEm(LocalDateTime criadoEm) {
+        this.criadoEm = criadoEm;
+    }
+
+    @PrePersist
+    protected void prePersist(){
+        if(criadoEm == null){
+            this.criadoEm = LocalDateTime.now();
+        }
+    }
+
+}
