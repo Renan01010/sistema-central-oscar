@@ -16,6 +16,7 @@ public class Usuario {
     private LocalDateTime criadoEm;
 
     public Usuario() {
+        this.ativo = true;
     }
 
     public Long getId() {
