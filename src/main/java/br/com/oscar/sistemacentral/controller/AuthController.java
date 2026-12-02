@@ -22,10 +22,10 @@ public class AuthController {
     public LoginResponse login(@RequestBody LoginRequest request){
         Token token;
         token = authService.autenticar(request.getLogin(), request.getSenha());
-        LoginResponse responde = new LoginResponse(token.getUsuario().getId(), token.getUsuario().getLogin(),
+        LoginResponse response = new LoginResponse(token.getUsuario().getId(), token.getUsuario().getLogin(),
                 token.getValor());
 
-        return responde;
+        return response;
     }
 
 }
