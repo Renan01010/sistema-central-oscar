@@ -2,12 +2,11 @@ package br.com.oscar.sistemacentral.service;
 
 import br.com.oscar.sistemacentral.entity.Token;
 import br.com.oscar.sistemacentral.entity.Usuario;
+import br.com.oscar.sistemacentral.exception.CredenciaisInvalidasException;
 import br.com.oscar.sistemacentral.repository.TokenRepository;
 import br.com.oscar.sistemacentral.repository.UsuarioRepository;
-import org.springframework.security.config.authentication.PasswordEncoderParser;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
 import java.util.Random;
 
 @Service
@@ -23,18 +22,18 @@ public class AuthService {
     }
 
     public Usuario buscarUsuarioPorLogin(String login){
-         return usuarioRepository.findByLogin(login).orElseThrow(() -> new RuntimeException("Usuario não encontrado"));
+         return usuarioRepository.findByLogin(login).orElseThrow(() -> new CredenciaisInvalidasException("Usuario invalido..."));
     }
 
     public void validarUsuarioAtivo(Usuario usuario) {
         if (!usuario.isAtivo()) {
-            throw new RuntimeException("Usuário está inativo");
+            throw new RuntimeException("Usuário está inativo...");
         }
     }
 
     public void validarSenha(Usuario usuario, String senhaInformada){
         if(!passwordEncoder.matches(senhaInformada, usuario.getSenhaHash())){
-            throw new RuntimeException("Senha incorreta");
+            throw new CredenciaisInvalidasException("Senha inválida...");
         }
     }
     public Token gerarToken(Usuario usuario){
