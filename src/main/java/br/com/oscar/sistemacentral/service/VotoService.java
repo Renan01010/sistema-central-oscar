@@ -3,6 +3,7 @@ package br.com.oscar.sistemacentral.service;
 import br.com.oscar.sistemacentral.entity.Token;
 import br.com.oscar.sistemacentral.entity.Usuario;
 import br.com.oscar.sistemacentral.entity.Voto;
+import br.com.oscar.sistemacentral.exception.UsuarioJaVotouException;
 import br.com.oscar.sistemacentral.repository.UsuarioRepository;
 import br.com.oscar.sistemacentral.repository.VotoRepository;
 import jakarta.transaction.Transactional;
@@ -22,7 +23,7 @@ public class VotoService {
 
     public void validarUsuarioJaVotou(Long usuarioId){
         if ((votoRepository.existsByUsuarioId(usuarioId))){
-            throw new RuntimeException("Usuario já votou");
+            throw new UsuarioJaVotouException("Usuario já realizou o voto");
         }
     }
 

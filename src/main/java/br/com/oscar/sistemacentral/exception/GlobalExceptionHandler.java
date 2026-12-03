@@ -25,6 +25,32 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(401).body(resposta);
     }
 
+    @ExceptionHandler(UsuarioJaVotouException.class)
+    public ResponseEntity<ApiResponse> tratarUsuarioJaVotou(
+            UsuarioJaVotouException ex) {
+        ApiResponse resposta = new ApiResponse(false, ex.getMessage(),null);
+
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
+    @ExceptionHandler(TokenInvalidoException.class)
+    public ResponseEntity<ApiResponse> tratarTokenInvalido(
+            TokenInvalidoException ex) {
+        ApiResponse resposta = new ApiResponse(false, ex.getMessage(),null);
+
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
+
+    @ExceptionHandler(TokenUtilizadoException.class)
+    public ResponseEntity<ApiResponse> tratarTokenUtilizado(
+            TokenUtilizadoException ex) {
+        ApiResponse resposta = new ApiResponse(false, ex.getMessage(),null);
+
+        return ResponseEntity.badRequest().body(resposta);
+    }
+
+
 }
 
 

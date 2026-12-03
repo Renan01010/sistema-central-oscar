@@ -20,11 +20,11 @@ public class Usuario {
     }
 
     public Long getId() {
-        return id;
+        return this.id;
     }
 
     public String getLogin() {
-        return login;
+        return this.login;
     }
 
     public String getSenhaHash() {
@@ -32,7 +32,7 @@ public class Usuario {
     }
 
     public boolean isAtivo() {
-        return ativo;
+        return this.ativo;
     }
 
     public LocalDateTime getCriadoEm() {
