@@ -13,9 +13,10 @@ public class TokenService {
     public TokenService(TokenRepository tokenRepository) {
         this.tokenRepository = tokenRepository;
     }
-    public  Token buscarTokenPorValor(Integer valor, Long usuarioId){
-        return tokenRepository.findByValorAndUsuarioId(valor, usuarioId).orElseThrow(() ->
-                new TokenInvalidoException("Token inválido ou não pertence a esse usuário"));
+    public Token buscarTokenPorValor(Integer valor, Long usuarioId){
+        return tokenRepository.findFirstByValorAndUsuarioIdOrderByIdDesc(valor, usuarioId)
+                .orElseThrow(() ->
+                        new TokenInvalidoException("Token inválido ou não pertence a esse usuário"));
     }
 
     public void validarProprietario(Token token, Long usuarioId){

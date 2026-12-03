@@ -1,6 +1,7 @@
 package br.com.oscar.sistemacentral.controller;
 
 import br.com.oscar.sistemacentral.dto.request.VotoRequest;
+import br.com.oscar.sistemacentral.dto.response.ApiResponse;
 import br.com.oscar.sistemacentral.service.VotoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,9 +17,11 @@ public class VotoController {
     public VotoController(VotoService votoService) {
         this.votoService = votoService;
     }
+
     @PostMapping("/votar")
-    public ResponseEntity<String> votar(@RequestBody VotoRequest request){
-        votoService.votar(request.getUsuarioId(), request.getValorToken(), request.getFilmeId(), request.getDiretorId());
-        return ResponseEntity.ok("Voto registrado com sucesso!");
+    public ResponseEntity<ApiResponse> votar(@RequestBody VotoRequest request) {
+        votoService.votar(request.getUsuarioId(), request.getValorToken(),
+                request.getFilmeId(), request.getDiretorId());
+        return ResponseEntity.ok(new ApiResponse(true, "Voto registrado com sucesso", null));
     }
 }
