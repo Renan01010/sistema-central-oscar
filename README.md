@@ -7,8 +7,8 @@ Aplicativo Android nativo desenvolvido em Kotlin para a disciplina *[CÓDIGO - N
   GRR20245121
 - *João Alberto François*  
   GRR20211640
-- *[Nome do integrante]*  
-  [GRR]
+- *Renan Teles de Oliveira*  
+  GRR20246258
 - *[Nome do integrante]*  
   [GRR]
 
