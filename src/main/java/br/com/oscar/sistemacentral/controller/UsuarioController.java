@@ -20,12 +20,14 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-
+    // Escuta requisições POST em "/api/usuarios/cadastrar"
+    // O @Valid manda o Spring checar as regras de validação da classe UsuarioCadastroRequest (ex: campos vazios) antes de entrar no método
+    // O ResponseEntity permite controlar exatamente qual código HTTP vai voltar na resposta
     @PostMapping("/cadastrar")
     public ResponseEntity<UsuarioResponse> usuario(@RequestBody @Valid UsuarioCadastroRequest request){
         UsuarioResponse response = usuarioService.cadastrarUsuario(request);
+        // Retorna o status 201 (CREATED) em vez do 200 padrão, que é a boa prática pra quando algo novo foi salvo no banco
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
-
     }
 
 }

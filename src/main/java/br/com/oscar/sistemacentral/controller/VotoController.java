@@ -18,10 +18,14 @@ public class VotoController {
         this.votoService = votoService;
     }
 
+    // Escuta requisições POST em "/api/votos/votar"
     @PostMapping("/votar")
     public ResponseEntity<ApiResponse> votar(@RequestBody VotoRequest request) {
+        // Repassa os dados pro Service validar o token e salvar o voto no banco (se der algum erro lá dentro, uma exceção barra antes de chegar na próxima linha)
         votoService.votar(request.getUsuarioId(), request.getValorToken(),
                 request.getFilmeId(), request.getDiretorId());
+
+        // Se passou pelo Service sem estourar erro, devolve status 200 (OK) com um JSON padronizado (ApiResponse) avisando que deu certo
         return ResponseEntity.ok(new ApiResponse(true, "Voto registrado com sucesso", null));
     }
 }

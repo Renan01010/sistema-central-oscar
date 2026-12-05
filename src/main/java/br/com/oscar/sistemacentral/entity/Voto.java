@@ -3,18 +3,25 @@ package br.com.oscar.sistemacentral.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "votos")
 public class Voto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // Relacionamento 1:1 — garante no banco que cada usuário só pode ter UM registro de voto vinculado a ele
     @OneToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
+
+    // Relacionamento 1:1 — amarra esse voto ao token exato que foi usado para validar a votação (um token = um voto)
     @OneToOne
     @JoinColumn(name = "token_id")
     private Token token;
+
+    // Guarda só o ID de texto que veio do JSON externo (não tem @ManyToOne porque os filmes e diretores não ficam nas tabelas desse banco)
     private String filmeId;
     private String diretorId;
     private LocalDateTime criadoEm;

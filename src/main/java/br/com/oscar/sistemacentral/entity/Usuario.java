@@ -11,10 +11,12 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String login;
+    // Guarda a senha já embaralhada pelo BCrypt (nunca a senha pura que o cara digitou)
     private String senhaHash;
     private boolean ativo;
     private LocalDateTime criadoEm;
 
+    // Construtor padrão obrigatório pro JPA; aproveita pra já criar todo usuário novo como "ativo"
     public Usuario() {
         this.ativo = true;
     }
